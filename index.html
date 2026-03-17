@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Champion Sports - Esports Jersey Customization</title>
+  <link rel="stylesheet" href="style/style.css">
+  <!-- EmailJS CDN -->
+ <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="images/assets/logo.png" alt="Champion Sports Logo">
+      <span>Champion Sports</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#" id="nav-home">Home</a></li>
+        <li><a href="#" id="nav-designs">Designs</a></li>
+        <li><a href="#" id="nav-customize">Customize</a></li>
+        <li><a href="#" id="nav-payment">Payment</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Step 1: Design + Customization -->
+    <section id="step1" class="step active">
+      <h2>Select Your Jersey Design</h2>
+      <div class="designs-container">
+        <!-- Design 1 Card -->
+        <div class="design-card" data-design="1">
+          <img src="images/design1/design1-front.jpg" alt="Design 1" class="design-image">
+          <button class="select-design-btn neon-btn">Select Design 1</button>
+        </div>
+        <!-- Design 2 Card -->
+        <div class="design-card" data-design="2">
+          <img src="images/design2/design2-front.jpg" alt="Design 2" class="design-image">
+          <button class="select-design-btn neon-btn">Select Design 2</button>
+        </div>
+      </div>
+
+      <!-- Customization Panel (hidden initially) -->
+      <div id="customization-section" class="glass-panel hidden">
+        <h3>Customize Your Jersey</h3>
+        <div class="jersey-preview">
+          <div class="jersey-front">
+            <img id="jersey-front-img" src="images/design1/design1-front.jpg" alt="Jersey Front">
+          </div>
+          <div class="jersey-back">
+            <img id="jersey-back-img" src="images/design1/design1-back.jpg" alt="Jersey Back">
+            <div class="preview-overlay">
+              <div class="preview-name" id="preview-name"></div>
+              <div class="preview-number" id="preview-number"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Sample Gallery -->
+        <div class="sample-gallery-wrapper">
+  <div id="gallery-container" class="sample-gallery"></div>
+</div>
+        <!-- Customization Form -->
+        <form id="customization-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="player-name">Player Name For Jersey</label>
+              <input type="text" id="player-name" maxlength="20" autocomplete="on" required>
+            </div>
+            <div class="form-group">
+              <label for="jersey-number">Jersey Number For </label>
+              <input type="number" id="jersey-number" min="0" max="99" autocomplete="on" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sleeve-type">Sleeve Type</label>
+              <select id="sleeve-type" required>
+                <option value="">Select Sleeve</option>
+                <option value="Half Sleeve">Half Sleeve</option>
+                <option value="Full Sleeve">Full Sleeve</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="size">Size</label>
+              <select id="size" required>
+                <option value="">Select Size</option>
+                <option value="Small">Small</option>
+                <option value="Medium">Medium</option>
+                <option value="Large">Large</option>
+                <option value="XL">XL</option>
+                <option value="2XL">2XL</option>
+                <option value="3XL">3XL</option>
+                <option value="4XL">4XL</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="special-instructions">Special Instructions</label>
+              <textarea id="special-instructions" placeholder="Any special requests?"></textarea>
+            </div>
+          </div>
+          <div class="price-display">
+            Price: <span id="total-price">₹700</span>
+          </div>
+          <button type="button" id="continue-btn" class="primary-btn">Continue to Enter Details</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Step 2: User Details -->
+    <section id="step2" class="step hidden">
+      <h2>Enter Your Details</h2>
+      <form id="user-details-form" class="glass-panel" autocomplete="on">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="full-name">Full Name</label>
+            <input type="text" id="full-name" autocomplete="on" required>
+          </div>
+          <div class="form-group">
+            <label for="mobile">Mobile Number</label>
+            <input type="tel" id="mobile" maxlength="13" placeholder="+91XXXXXXXXXX" autocomplete="on" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email ID</label>
+            <input type="email" id="email" autocomplete="on">
+          </div>
+          <div class="form-group">
+            <label for="pin-code">Pin Code</label>
+            <input type="text" id="pin-code" maxlength="6" autocomplete="on" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="landmark">Landmark</label>
+            <input type="text" id="landmark" autocomplete="on">
+          </div>
+        </div>
+        <button type="button" id="proceed-payment-btn" class="primary-btn">Proceed to Payment</button>
+        <input type="hidden" id="order-email-status">
+      </form>
+    </section>
+
+
+<!-- STEP 3 PAYMENT -->
+
+<section id="step3" class="step hidden">
+
+<h2>Advance Payment</h2>
+
+<p>Pay ₹150 advance to confirm your order</p>
+
+<div id="qr-code"></div>
+
+<br>
+
+<label>Transaction ID *</label>
+<input type="text" id="txn-id" placeholder="Enter UPI Transaction ID" required>
+
+<br><br>
+
+<label>Upload Payment Screenshot *</label>
+<input type="file" id="payment-screenshot" accept="image/*">
+
+<br><br>
+
+<button id="confirm-payment" class="primary-btn">
+Confirm Payment
+</button>
+
+</section>
+<!-- STEP 4 CONFIRMATION -->
+    <!-- Confirmation Screen -->
+    <section id="confirmation" class="step hidden">
+      <div class="confirmation-message glass-panel">
+        <h2>Thank you for your order.</h2>
+        <p>
+          Your Order ID: <strong id="order-id-display">—</strong><br>
+          You are now part of Champion Sports.<br>
+          Within 3–4 days we will send your jersey design preview on WhatsApp.<br>
+          After confirmation your order will be shipped.<br>
+          Estimated delivery: <strong>9–10 days</strong>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script/script.js"></script>
+</body>
+</html>
